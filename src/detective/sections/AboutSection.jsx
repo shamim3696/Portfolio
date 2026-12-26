@@ -39,9 +39,9 @@ export default function AboutSection() {
         <p className="det-body-text">
           Subject demonstrates exceptional proficiency in distributed systems architecture
           and cloud-native development. Specializes in event-driven microservices, Kafka pipelines,
-          and AWS infrastructure. Prior background includes MERN stack development at
-          <strong style={{ color: '#ffb347' }}> Softvence Agency</strong>.
-          Current mission: enterprise fintech systems at Taghyeer Technologies.
+          and AWS infrastructure. Prior background includes MERN stack development at Softvence Agency.
+          Current mission: enterprise fintech systems at
+          <strong style={{ color: '#ffb347' }}> Taghyeer Technologies</strong>.
         </p>
       </div>
 
