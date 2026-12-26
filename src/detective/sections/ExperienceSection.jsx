@@ -1,4 +1,5 @@
 import React from 'react'
+import DecryptText from '../DecryptText'
 
 const MISSIONS = [
   {
@@ -48,7 +49,7 @@ export default function ExperienceSection() {
         <span className="det-file-num">FILE-03 · CLASSIFIED RECORD</span>
       </div>
 
-      <h2 className="det-section-title">FIELD OPERATIONS HISTORY</h2>
+      <h2 className="det-section-title"><DecryptText text="FIELD OPERATIONS HISTORY" /></h2>
 
       <div className="det-missions">
         {MISSIONS.map((m, i) => (

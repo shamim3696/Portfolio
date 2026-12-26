@@ -1,4 +1,6 @@
 import React from 'react'
+import DecryptText from '../DecryptText'
+import CountUp from '../CountUp'
 
 const PROFILE_ROWS = [
   ['CODENAME',    'SHAMIM AL MAMUN'],
@@ -17,7 +19,7 @@ export default function AboutSection() {
         <span className="det-file-num">FILE-01 · SUBJECT PROFILE</span>
       </div>
 
-      <h2 className="det-section-title">SUBJECT DOSSIER</h2>
+      <h2 className="det-section-title"><DecryptText text="SUBJECT DOSSIER" /></h2>
 
       {/* Profile grid */}
       <div className="det-profile-grid">
@@ -45,9 +47,9 @@ export default function AboutSection() {
 
       {/* Stats */}
       <div className="det-stats-row">
-        {[['1.5+','YEARS ACTIVE'],['10+','OPERATIONS'],['2','AGENCIES']].map(([v,l]) => (
+        {[['2+','YEARS ACTIVE'],['10+','OPERATIONS'],['2','AGENCIES']].map(([v,l]) => (
           <div key={l} className="det-stat">
-            <span className="det-stat-val">{v}</span>
+            <span className="det-stat-val"><CountUp value={v} /></span>
             <span className="det-stat-key">{l}</span>
           </div>
         ))}

@@ -5,6 +5,8 @@ import IntroOverlay from './IntroOverlay'
 import NavPanel from './NavPanel'
 import ContentPanel from './ContentPanel'
 import DustMotes from './DustMotes'
+import Flashlight from './Flashlight'
+import CommandTerminal from './CommandTerminal'
 import '../detective.css'
 
 export default function DetectiveApp() {
@@ -21,6 +23,7 @@ export default function DetectiveApp() {
         <div className="det-scanlines" />
         <div className="det-vignette" />
         <DustMotes />
+        <Flashlight />
 
         {/* UI layers */}
         <IntroOverlay />
@@ -29,6 +32,7 @@ export default function DetectiveApp() {
           <NavPanel />
           <ContentPanel />
         </div>
+        <CommandTerminal />
       </div>
     </DetectiveProvider>
   )

@@ -1,4 +1,5 @@
 import React, { useState } from 'react'
+import DecryptText from '../DecryptText'
 import { FaEnvelope, FaLinkedin, FaGithub, FaFacebook, FaPaperPlane } from 'react-icons/fa'
 
 const CHANNELS = [
@@ -50,7 +51,7 @@ export default function ContactSection() {
         <span className="det-file-num">FILE-06 · CONTACT PROTOCOL</span>
       </div>
 
-      <h2 className="det-section-title">COMMUNICATION TERMINAL</h2>
+      <h2 className="det-section-title"><DecryptText text="COMMUNICATION TERMINAL" /></h2>
       <p className="det-body-text" style={{ marginBottom: '16px' }}>
         All transmissions are monitored. Establish a secure line using an approved channel below.
       </p>

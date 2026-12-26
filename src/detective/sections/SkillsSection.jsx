@@ -1,4 +1,5 @@
 import React from 'react'
+import DecryptText from '../DecryptText'
 import { SiPostman, SiDocker, SiRedis, SiAmazonaws, SiNestjs, SiApachekafka, SiPostgresql, SiMongodb } from 'react-icons/si'
 import { TbBrandVscode } from 'react-icons/tb'
 import { FaGithub, FaNodeJs } from 'react-icons/fa'
@@ -27,7 +28,7 @@ export default function SkillsSection() {
         <span className="det-file-num">FILE-02 · CAPABILITY DATABASE</span>
       </div>
 
-      <h2 className="det-section-title">WEAPONS DATABASE</h2>
+      <h2 className="det-section-title"><DecryptText text="WEAPONS DATABASE" /></h2>
 
       <div className="det-terminal-line">
         <span className="det-terminal-prompt">{'root@agency:~$'}</span>

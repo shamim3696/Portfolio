@@ -1,4 +1,5 @@
 import React from 'react'
+import DecryptText from '../DecryptText'
 
 const RECORDS = [
   {
@@ -55,7 +56,7 @@ export default function EducationSection() {
         <span className="det-file-num">FILE-04 · TRAINING RECORDS</span>
       </div>
 
-      <h2 className="det-section-title">TRAINING DOSSIER</h2>
+      <h2 className="det-section-title"><DecryptText text="TRAINING DOSSIER" /></h2>
       <p className="det-body-text" style={{ marginBottom: '18px' }}>
         Classified academic background of the subject. All credentials verified.
       </p>

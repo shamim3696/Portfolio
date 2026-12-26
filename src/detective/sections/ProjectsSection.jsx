@@ -1,7 +1,17 @@
 import React, { useState } from 'react'
+import DecryptText from '../DecryptText'
+import CaseFlow from '../CaseFlow'
+import { CASE_FLOWS } from '../caseFlows'
 import { FaGithub, FaExternalLinkAlt, FaLock, FaUnlock } from 'react-icons/fa'
 
 const CASES = [
+  {
+    code: 'OP-GOLDEXVAULT', label: 'Goldex Vault', sub: 'Multi-Asset Investment Service',
+    org: 'Fintech Company', color: '#a78bfa', status: 'CLASSIFIED',
+    synopsis: 'Investment vault microservice for cash, gold, and silver. Handles deposits, withdrawals, asset exchange, and packages with scheduled returns.',
+    evidence: ['Atomic multi-asset ledger with exact decimal math','Daily ROI distribution via BullMQ with retries','Idempotent metal deposits & withdrawals with reconcile jobs','Kafka event sync with dead-letter queue recovery'],
+    tech: ['NestJS','PostgreSQL','Prisma','Kafka','BullMQ','Redis'],
+  },
   {
     code: 'OP-METADREAM', label: 'MetaDream', sub: 'Forex & Gold Trading Connector',
     org: 'Taghyeer Technologies', color: '#ffb347', status: 'CLASSIFIED',
@@ -29,13 +39,19 @@ const CASES = [
     synopsis: 'Real-time chat application with WebSocket messaging, friend system, and JWT authentication.',
     evidence: ['Bidirectional messaging via Socket.io','JWT authentication with token rotation','Friend request & contact management','MongoDB persistence with history'],
     tech: ['Node.js','Socket.io','MongoDB','JWT','React.js'],
-    live: 'https://samchat99.netlify.app',
+    live: 'https://support.goldexhub.com',
     github: 'https://github.com/shamim3696/ChatApplication',
   },
 ]
 
+// Only technologies shared by two or more cases are useful as filters
+const FILTERS = [...new Set(CASES.flatMap(c => c.tech))]
+  .filter(t => CASES.filter(c => c.tech.includes(t)).length > 1)
+
 export default function ProjectsSection() {
   const [open, setOpen] = useState(null)
+  const [tech, setTech] = useState(null)
+  const cases = tech ? CASES.filter(c => c.tech.includes(tech)) : CASES
 
   return (
     <div className="det-section">
@@ -44,19 +60,27 @@ export default function ProjectsSection() {
         <span className="det-file-num">FILE-05 · ACTIVE OPERATIONS</span>
       </div>
 
-      <h2 className="det-section-title">CASE OPERATIONS</h2>
+      <h2 className="det-section-title"><DecryptText text="CASE OPERATIONS" /></h2>
       <p className="det-body-text" style={{ marginBottom: '14px' }}>
-        Click any case file to unlock classified details.
+        Open a case file, then run its system or break it.
       </p>
 
+      <div className="det-filter-row" role="group" aria-label="Filter projects by technology">
+        {[null, ...FILTERS].map(t => (
+          <button key={t ?? 'all'} className="det-filter" aria-pressed={tech === t} onClick={() => setTech(t)}>
+            {t ?? 'ALL'}
+          </button>
+        ))}
+      </div>
+
       <div className="det-cases">
-        {CASES.map((c, i) => (
-          <div key={i} className={`det-case-card ${open === i ? 'det-case-open' : ''}`} style={{ borderLeftColor: c.color }}>
+        {cases.map(c => (
+          <div key={c.code} className={`det-case-card ${open === c.code ? 'det-case-open' : ''}`} style={{ borderLeftColor: c.color }}>
             {/* Case header (always visible) */}
-            <button className="det-case-header" onClick={() => setOpen(open === i ? null : i)}>
+            <button className="det-case-header" onClick={() => setOpen(open === c.code ? null : c.code)}>
               <div className="det-case-left">
                 <span className="det-case-lock" style={{ color: c.color }}>
-                  {open === i ? <FaUnlock size={12}/> : <FaLock size={12}/>}
+                  {open === c.code ? <FaUnlock size={12}/> : <FaLock size={12}/>}
                 </span>
                 <div>
                   <div className="det-case-code" style={{ color: c.color }}>{c.code}</div>
@@ -78,7 +102,7 @@ export default function ProjectsSection() {
             </button>
 
             {/* Expanded details */}
-            {open === i && (
+            {open === c.code && (
               <div className="det-case-body">
                 <p className="det-case-sub" style={{ color: c.color }}>{c.sub}</p>
                 <p className="det-body-text">{c.synopsis}</p>
@@ -91,6 +115,7 @@ export default function ProjectsSection() {
                 <div className="det-tag-row" style={{ marginTop: '10px' }}>
                   {c.tech.map(t => <span key={t} className="det-tag">{t}</span>)}
                 </div>
+                <CaseFlow flows={CASE_FLOWS[c.code]} />
               </div>
             )}
           </div>

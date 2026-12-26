@@ -1,5 +1,6 @@
 import React from 'react'
 import { useDetective } from '../DetectiveContext'
+import { RESUME_URL } from '../constants'
 
 export default function HomeSection() {
   const { setSection } = useDetective()
@@ -42,6 +43,7 @@ export default function HomeSection() {
       <div className="det-cta-row">
         <button className="det-btn-primary" onClick={() => setSection('projects')}>OPEN CASE FILES →</button>
         <button className="det-btn-outline" onClick={() => setSection('contact')}>MAKE CONTACT</button>
+        <a className="det-btn-outline" href={RESUME_URL} target="_blank" rel="noreferrer">VIEW RESUME</a>
       </div>
     </div>
   )

@@ -9,7 +9,7 @@ export default function AboutContent() {
       <div className="station-section-label">01 · About</div>
 
       <div className="station-stats-row">
-        {[['1.5+','Years Experience'],['10+','Projects Built'],['2','Companies']].map(([v,l]) => (
+        {[['2+','Years Experience'],['10+','Projects Built'],['2','Companies']].map(([v,l]) => (
           <div key={l} className="station-stat-card">
             <span className="station-stat-val">{v}</span>
             <span className="station-stat-label">{l}</span>

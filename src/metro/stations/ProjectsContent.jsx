@@ -25,7 +25,7 @@ const PROJECTS = [
     company: 'Personal Project', type: 'Full Stack', color: '#7c3aed',
     description: 'Real-time chat with WebSocket messaging, friend system, and JWT authentication.',
     tags: ['Node.js','Socket.io','MongoDB','JWT','React.js'],
-    live: 'https://samchat99.netlify.app',
+    live: 'https://support.goldexhub.com',
     github: 'https://github.com/shamim3696/ChatApplication',
   },
 ]

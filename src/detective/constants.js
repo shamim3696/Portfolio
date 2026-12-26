@@ -14,3 +14,5 @@ export const INTRO_LINES = [
   'WELCOME, SAM DETECTIVE AGENCY.',
   'YOUR MISSION: INVESTIGATE THE DEVELOPER.',
 ]
+
+export const RESUME_URL = 'https://drive.google.com/file/d/1YvuBOxBeO_ivZ-gEVNkAD0vXvEOvcHdG/view?usp=drivesdk'

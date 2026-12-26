@@ -71,7 +71,7 @@ export const projects = [
       'MongoDB persistence with message history',
     ],
     tags:       ['Node.js', 'Socket.io', 'MongoDB', 'JWT', 'React.js'],
-    livelink:   'https://samchat99.netlify.app',
+    livelink:   'https://support.goldexhub.com',
     githublink: 'https://github.com/shamim3696/ChatApplication',
   },
 ]
