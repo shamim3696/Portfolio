@@ -1,6 +1,41 @@
 // Simplified flows for the case file simulations, keyed by case code. Each case has one or more flows.
 // fault.at is the index of the step that fails. With `recovery` the flow carries on; without it, it stops there.
 export const CASE_FLOWS = {
+  'OP-CACHEBOY': [
+    {
+      title: 'AUTO INVALIDATION',
+      steps: [
+        { label: 'Cache hit',     log: 'App reads user:1 from cache-boy' },
+        { label: 'DB write',      log: 'The row changes in PostgreSQL. The app deletes no cache keys' },
+        { label: 'Change stream', log: 'cache-boy reads the change from the WAL' },
+        { label: 'Invalidate',    log: 'Entries tagged user:1 are invalidated' },
+        { label: 'Fresh read',    log: 'Next read loads the new row' },
+      ],
+      fault: { at: 2, button: 'Take sync down', log: 'Sync is down. PostgreSQL keeps the change', recovery: 'Sync is back and resumes from its stored position' },
+    },
+    {
+      title: 'CACHE STAMPEDE',
+      steps: [
+        { label: 'Key expires', log: 'A hot key expires while many clients want it' },
+        { label: 'CACHE.GET',   log: 'All of them ask at once' },
+        { label: 'One lock',    log: 'One client gets the compute lock, the others wait' },
+        { label: 'DB query',    log: 'Only that client queries the database' },
+        { label: 'Release all', log: 'Value stored, every waiting client gets it' },
+      ],
+      fault: { at: 3, button: 'Fail DB query', log: 'Query failed. CACHE.RELEASE gives up the lock', recovery: 'Another client takes the lock and the query succeeds' },
+    },
+    {
+      title: 'JOB QUEUE',
+      steps: [
+        { label: 'QPUSH',     log: 'Job added to the queue' },
+        { label: 'QPOP',      log: 'A worker takes the job' },
+        { label: 'In flight', log: 'Job is held until the worker confirms it' },
+        { label: 'QACK',      log: 'Worker confirms the job' },
+        { label: 'Done',      log: 'Job leaves the queue' },
+      ],
+      fault: { at: 2, button: 'Crash worker', log: 'Worker crashed. No QACK arrives', recovery: 'Visibility timeout passes, the job is ready again and another worker takes it' },
+    },
+  ],
   'OP-GOLDEXVAULT': [
     {
       title: 'OPEN ACCOUNT',
@@ -95,6 +130,29 @@ export const CASE_FLOWS = {
         { label: 'Tracking', log: 'Delivery status recorded' },
       ],
       fault: { at: 3, button: 'Fail delivery', log: 'Channel failed to deliver. Failure reported', recovery: 'BullMQ retries the job and the message goes out' },
+    },
+  ],
+  'OP-DEFINITYX': [
+    {
+      title: 'SUBMIT LEAD',
+      steps: [
+        { label: 'Visitor',    log: 'Visitor asks about tokenization on the website' },
+        { label: 'Nginx',      log: 'HTTPS request passes the Nginx reverse proxy' },
+        { label: 'NestJS',     log: 'API checks the submitted details' },
+        { label: 'PostgreSQL', log: 'Lead saved through Prisma' },
+        { label: 'Lead',       log: 'Lead is ready for the team to follow up' },
+      ],
+      fault: { at: 2, button: 'Send invalid details', log: 'Details are not valid. No lead is saved' },
+    },
+    {
+      title: 'CACHED REQUEST',
+      steps: [
+        { label: 'Page',     log: 'Website asks the API for data' },
+        { label: 'Nginx',    log: 'Request passes the Nginx reverse proxy' },
+        { label: 'Cache',    log: 'Data was requested before, so no database query is needed' },
+        { label: 'Response', log: 'Page gets its data' },
+      ],
+      fault: { at: 2, button: 'Clear cache', log: 'Cache is empty', recovery: 'Data loaded from PostgreSQL and cached again' },
     },
   ],
   'OP-CHAT': [

@@ -2,9 +2,20 @@ import React, { useState } from 'react'
 import DecryptText from '../DecryptText'
 import CaseFlow from '../CaseFlow'
 import { CASE_FLOWS } from '../caseFlows'
-import { FaGithub, FaExternalLinkAlt, FaLock, FaUnlock } from 'react-icons/fa'
+import CopyCommand from '../CopyCommand'
+import { FaGithub, FaNpm, FaExternalLinkAlt, FaLock, FaUnlock } from 'react-icons/fa'
 
 const CASES = [
+  {
+    code: 'OP-CACHEBOY', label: 'cache-boy', sub: 'Redis-Compatible In-Memory Data Store',
+    org: 'Open Source · Creator', color: '#22d3ee', status: 'DECLASSIFIED',
+    synopsis: 'In-memory data store written in Go that works with existing Redis clients. Watches the database and invalidates stale cache entries automatically.',
+    evidence: ['Auto invalidation from PostgreSQL, MySQL & MongoDB changes','Sharded keyspace with per-shard locks across CPU cores','Snapshots, append-only file & leader–replica replication','TypeScript SDK on npm with zero runtime dependencies'],
+    tech: ['Go','TypeScript','RESP3','PostgreSQL','MySQL','MongoDB'],
+    install: 'npm install cache-boy-client',
+    npm: 'https://www.npmjs.com/package/cache-boy-client',
+    github: 'https://github.com/shamim3696/cache-boy',
+  },
   {
     code: 'OP-GOLDEXVAULT', label: 'Goldex Vault', sub: 'Multi-Asset Investment Service',
     org: 'Fintech Company', color: '#a78bfa', status: 'CLASSIFIED',
@@ -32,6 +43,14 @@ const CASES = [
     synopsis: 'Central notification service orchestrating WhatsApp, SMS, and AWS SES for all platform microservices via BullMQ queues.',
     evidence: ['WhatsApp Business API + SMS + AWS SES','BullMQ queues for high-throughput dispatch','Template management with variable substitution','Delivery tracking with retry & failure reporting'],
     tech: ['NestJS','BullMQ','Redis','AWS SES','WhatsApp API','Kafka'],
+  },
+  {
+    code: 'OP-DEFINITYX', label: 'DeFinityX Group', sub: 'Corporate Website Backend',
+    org: 'DeFinityX Group', color: '#f472b6', status: 'DECLASSIFIED',
+    synopsis: 'Backend services for the company\'s public corporate website. Handles leads and users interested in the tokenization process.',
+    evidence: ['Backend services for the public website','Lead & user handling for tokenization interest','API caching for repeated data requests','VPS deployment with Nginx & SSL'],
+    tech: ['NestJS','PostgreSQL','NeonDB','Prisma','Nginx'],
+    live: 'https://www.definityxgroup.com',
   },
   {
     code: 'OP-CHAT', label: 'Chatting App', sub: 'Real-Time Messaging',
@@ -97,6 +116,7 @@ export default function ProjectsSection() {
                   {c.status}
                 </span>
                 {c.live   && <a href={c.live}   target="_blank" rel="noreferrer" onClick={e => e.stopPropagation()} style={{ color: 'rgba(255,255,255,0.35)' }}><FaExternalLinkAlt size={10}/></a>}
+                {c.npm    && <a href={c.npm}    target="_blank" rel="noreferrer" aria-label={`${c.label} on npm`} onClick={e => e.stopPropagation()} style={{ color: 'rgba(255,255,255,0.35)' }}><FaNpm size={16}/></a>}
                 {c.github && <a href={c.github} target="_blank" rel="noreferrer" onClick={e => e.stopPropagation()} style={{ color: 'rgba(255,255,255,0.35)' }}><FaGithub size={11}/></a>}
               </div>
             </button>
@@ -115,6 +135,7 @@ export default function ProjectsSection() {
                 <div className="det-tag-row" style={{ marginTop: '10px' }}>
                   {c.tech.map(t => <span key={t} className="det-tag">{t}</span>)}
                 </div>
+                {c.install && <CopyCommand command={c.install} />}
                 <CaseFlow flows={CASE_FLOWS[c.code]} />
               </div>
             )}

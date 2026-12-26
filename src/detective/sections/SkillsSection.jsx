@@ -1,6 +1,6 @@
 import React from 'react'
 import DecryptText from '../DecryptText'
-import { SiPostman, SiDocker, SiRedis, SiAmazonaws, SiNestjs, SiApachekafka, SiPostgresql, SiMongodb } from 'react-icons/si'
+import { SiPostman, SiDocker, SiRedis, SiAmazonaws, SiNestjs, SiApachekafka, SiPostgresql, SiMongodb, SiGo } from 'react-icons/si'
 import { TbBrandVscode } from 'react-icons/tb'
 import { FaGithub, FaNodeJs } from 'react-icons/fa'
 import { VscTerminalBash } from 'react-icons/vsc'
@@ -8,6 +8,7 @@ import { VscTerminalBash } from 'react-icons/vsc'
 const TOOLS = [
   { name: 'Node.js',    icon: <FaNodeJs size={22}/>,       color: '#68A063', level: 'EXPERT'  },
   { name: 'NestJS',     icon: <SiNestjs size={20}/>,       color: '#E0234E', level: 'EXPERT'  },
+  { name: 'Go',         icon: <SiGo size={24}/>,           color: '#00ADD8', level: 'ADVANCED'},
   { name: 'AWS',        icon: <SiAmazonaws size={20}/>,    color: '#FF9900', level: 'ADVANCED'},
   { name: 'Kafka',      icon: <SiApachekafka size={18}/>,  color: '#aaa',    level: 'ADVANCED'},
   { name: 'Redis',      icon: <SiRedis size={20}/>,        color: '#DC382D', level: 'ADVANCED'},

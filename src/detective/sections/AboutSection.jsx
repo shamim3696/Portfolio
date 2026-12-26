@@ -62,7 +62,7 @@ export default function AboutSection() {
         <div>
           <p className="det-skill-cat">BACKEND ARSENAL</p>
           <div className="det-tag-row">
-            {['Node.js','NestJS','Express.js','Kafka','Redis','BullMQ','AWS','PostgreSQL','MongoDB','API Gateway'].map(s => (
+            {['Node.js','NestJS','Go','Express.js','Kafka','Redis','BullMQ','AWS','PostgreSQL','MongoDB','API Gateway'].map(s => (
               <span key={s} className="det-tag">{s}</span>
             ))}
           </div>
